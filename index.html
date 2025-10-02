@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HWiNFO64 日志可视化</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sidebar-visible"> <!-- 初始状态为可见 -->
+    <div id="idleIndicator" class="idle-indicator"></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <!-- 新增：侧边栏开关 -->
+            <button id="sidebarToggle" title="切换控制面板">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 17.59L4.41 12 10 6.41 8.59 5 2 12l6.59 7zM14 5l-1.41 1.41L18.17 12l-5.58 5.59L14 19l6-7z"/>
+                </svg>
+            </button>
+            <h2>控制面板</h2>
+            <div class="control-group">
+                <label for="csvFileInput">加载 HWiNFO64 日志文件 (.csv)</label>
+                <input type="file" id="csvFileInput" accept=".csv">
+            </div>
+            <div id="customizationPanel">
+                <h3>自定义图表显示</h3>
+                <div id="checkboxContainer">
+                    <p class="placeholder-text">请先加载文件以显示选项</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="loader" class="loader-overlay">
+                <div class="spinner"></div>
+                <p>正在解析日志文件...</p>
+            </div>
+            <header>
+                <h1>HWiNFO64 日志可视化仪表板</h1>
+                <p id="statusText">请从左侧控制面板加载您的 HWiNFO64 日志文件以开始</p>
+            </header>
+            <div id="chartsContainer">
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <a href="https://github.com/stlin256/hwinfo-dashboard" target="_blank">Source Code</a>
+    </footer>
+                <!-- 占位符将由 JavaScript 动态生成 -->
+            </div>
+        </main>
+    </div>
+
+    <div id="chartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modalChartHeader"></div>
+            <div id="modalChartStats">
+                最高值: <span id="maxValue"></span> | 最低值: <span id="minValue"></span>
+            </div>
+            <div class="modal-chart-wrapper">
+                <canvas id="modalCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="parser.worker.js"></script> <!-- Worker 最好在主脚本前 -->
+    <script src="script.js"></script>
+</body>
+</html>
